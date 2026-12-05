@@ -1,6 +1,7 @@
-"""Pin redesign samples: big, short, high-contrast headlines. python3 pins_v2.py && node listing_render.js"""
+"""Pinterest pins (1000x1500), party-scene style: marble table, confetti, cream label card with a big black headline.
+python3 listing.py && python3 pins_v2.py && node listing_render.js"""
 import os, random
-from listing import pp, crop, confetti, spark, icon, COUPE, STAR, DEFS, GRAD, INK, IVORY, SOFT, PW, PH
+from listing import pp, sheet, crop, banner, HNY, spark, icon, COUPE, STAR, DEFS, GRAD, INK, IVORY, SOFT, PW, PH
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;0,6..96,900;1,6..96,700'
          '&family=Josefin+Sans:wght@400;600;700&display=block" rel="stylesheet">')
@@ -57,30 +58,40 @@ def label_card(x, y, w, kick, title, ts, sub=""):
             + (f'<div style="font-size:36px;font-weight:600;color:{EMER};margin-top:12px">{sub}</div>' if sub else "") + '</div>')
 
 
-# ---- A: light, huge black headline
-def A(kick, title, ts, sub, body):
-    return doc(f'<div class="abs" style="left:60px;right:60px;top:60px;text-align:center;z-index:8">'
-               f'<div class="k" style="font-size:34px;color:#8A6A2C">{kick}</div>'
-               f'<div class="h" style="font-size:{ts}px;color:{INK};margin-top:14px">{title}</div>'
-               f'<div style="font-size:40px;font-weight:600;color:{EMER};margin-top:16px">{sub}</div></div>'
-               f'<div class="abs" style="left:0;right:0;top:560px;height:820px;background:{EMER}"></div>' + body + cta(1380, INK, "#E8CD86"), CREAM)
-
-
 # ---- B: party flat-lay
 def B(kick, title, ts, sub, body, seed=4):
     return doc(marble() + party_confetti(60, seed) + body + label_card(70, 60, 860, kick, title, ts, sub) + cta(1380, GRAD, INK), "#0E1E1B")
 
 
+def badge(x, y, d, big, small):
+    return (f'<div class="abs" style="left:{x}px;top:{y}px;width:{d}px;height:{d}px;border-radius:50%;background:{GRAD};color:{INK};z-index:9;'
+            f'display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.5)">'
+            f'<div class="h" style="font-size:{d * .4:.0f}px">{big}</div><div class="k" style="font-size:{d * .1:.0f}px;letter-spacing:.18em">{small}</div></div>')
+
+
 S = {
-    "pin_v2A_games": A("Printable party games", "New Year's<br>Eve Games", 150, "Bingo · Trivia · Would You Rather",
-                   crop(5, 90, 620, 820, 520, .07, .045, 1000, -3, 5) + crop(10, 150, 990, 720, 360, .06, .2, 1000, 2, 4)),
-    "pin_v2B_games": B("Printable party games", "New Year's<br>Eve Games", 140, "Bingo · Trivia · Would You Rather",
-                   crop(5, 60, 560, 600, 400, .07, .045, 760, -6, 3) + crop(10, 380, 880, 560, 460, .06, .2, 760, 5, 3)
-                   + glass(700, 470, 260, 12) + glass(40, 1010, 230, -10)),
-    "pin_v2A_countdown": A("Easy New Year's Eve idea", "Countdown<br>Bags", 148, "Open one every hour until midnight",
-                       crop(17, 105, 610, 790, 711, .088, .088, 960, 0, 5)),
-    "pin_v2B_countdown": B("Easy New Year's Eve idea", "Countdown<br>Bags", 140, "Open one every hour until midnight",
-                       crop(17, 120, 560, 760, 684, .088, .088, 924, -3, 3) + glass(720, 1050, 250, 10), seed=9),
+    "pin_01": B("27 printable pages", "New Year's Eve<br>Party Kit", 98, "Games · Decor · Invitations",
+                sheet(2, 60, 560, 400, -8, 3) + sheet(17, 540, 560, 400, 7, 3) + sheet(5, 290, 700, 420, -1, 4)
+                + glass(690, 1130, 240, 12) + badge(760, 430, 180, "27", "PAGES"), seed=1),
+    "pin_02": B("Printable party game", "New Year's<br>Bingo", 128, "8 cards + caller slips",
+                crop(5, 60, 560, 640, 420, .07, .045, 800, -5, 3) + crop(6, 300, 900, 640, 420, .07, .53, 800, 4, 4)
+                + glass(730, 520, 230, 12), seed=2),
+    "pin_03": B("NYE conversation game", "Toast or Tell<br>Cards", 118, "24 questions to ring in 2027",
+                crop(15, 70, 580, 600, 560, .05, .2, 820, -4, 3) + crop(16, 380, 820, 560, 520, .08, .1, 820, 5, 4)
+                + glass(40, 1080, 240, -10), seed=3),
+    "pin_04": B("For a party at home", "NYE Party<br>Printables", 140, "27 pages · print tonight",
+                sheet(20, 50, 600, 330, -12, 3) + sheet(4, 620, 590, 330, 11, 3) + sheet(18, 200, 700, 330, -4, 4)
+                + sheet(2, 470, 720, 330, 5, 5) + glass(390, 1140, 220, 0), seed=5),
+    "pin_05": B("Printable party games", "New Year's<br>Eve Games", 140, "Bingo · Trivia · Would You Rather",
+                crop(5, 60, 560, 600, 400, .07, .045, 760, -6, 3) + crop(10, 380, 880, 560, 460, .06, .2, 760, 5, 3)
+                + glass(700, 470, 260, 12) + glass(40, 1010, 230, -10)),
+    "pin_06": B("Easy New Year's Eve idea", "Countdown<br>Bags", 140, "Open one every hour until midnight",
+                crop(17, 120, 560, 760, 684, .088, .088, 924, -3, 3) + glass(720, 1050, 250, 10), seed=9),
+    "pin_07": B("Art Deco black &amp; gold", "Printable<br>NYE Decor", 140, "Banner · Toppers · Photo props",
+                crop(20, 60, 560, 640, 410, .106, .118, 810, -5, 3)
+                + crop(18, 330, 930, 600, 355, .088, .1, 735, 4, 4) + glass(740, 500, 220, 12), seed=7),
+    "pin_08": B("New Year's Eve party", "Welcome<br>Sign 2027", 124, "+ games, banner &amp; toppers",
+                sheet(2, 230, 540, 540, -2, 3) + glass(20, 1060, 260, -12) + glass(740, 560, 230, 12), seed=8),
 }
 
 if __name__ == "__main__":

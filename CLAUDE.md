@@ -77,7 +77,7 @@ Properties for taxonomy 6844:
     - 8: "File details: 99 PNG and JPG files, 300 DPI, 5 ZIP files, commercial use"
 - New Year's Eve Party Kit 2027 is **live: 4633280042** (€6.90, taxonomy 1350 Party Games, is_supply false). The user published it by hand on 2026-12-05. The old draft 4633272610 is a duplicate that the user deletes in Etsy.
   - Alt texts for images 1–8 are in `nye/final/listing_texts.md`.
-  - Pins: 8 in `nye/listing/pin_*.jpg`. pin_04–08 are the conversion style (search-phrase headline, product big and legible, gold CTA strip); use this style for future pins.
+  - Pins: 8 in `nye/listing/pin_*.jpg`, made by `nye/pins_v2.py` (run after `listing.py`). Texts and posting calendar in `nye/final/pinterest.md`. The user chose this pin style (2026-12-05): dark marble table with gold confetti and glasses, cream label card with a short, huge, heavy black headline (Bodoni Moda 900), product big, gold "Instant download" strip. Thin gold text on dark was hard to read: avoid it. Use this style for future pins.
   - Alt texts for images 1–8:
     - 1: "Printable New Year's Eve party kit 2027 in black and gold Art Deco style with a HAPPY NEW YEAR banner"
     - 2: "All 27 printable pages of the New Year's Eve party kit"
@@ -93,11 +93,11 @@ Properties for taxonomy 6844:
 ## Other products (not clip art)
 - `galentine/`: Galentine's Party Games, a 25-page printable PDF in the watercolor style.
   - `build.py` makes the HTML pages and `render.js` turns them into PDFs (US Letter and A4) plus page previews.
-  - `listing.py` + `listing_render.js` make the listing images and pins.
+  - `listing.py` + `listing_render.js` make the listing images; `pins_v2.py` makes the pins.
   - Output in `final/`. Not on Etsy yet.
 - `nye/`: New Year's Eve Party Kit 2027, a 27-page printable PDF in the Neo Deco style (emerald-black, gold, ivory; Bodoni Moda + Josefin Sans; no watercolor, no script fonts).
   - `build.py` makes the HTML pages, `render.js` makes the PDFs (US Letter and A4) and previews, `check.js` flags anything that runs off a page.
-  - `listing.py` + `listing_render.js` make the listing images and pins. Gold text is solid colour (gradient text leaves lines in the PDF); the gold gradient is only on SVG ornaments.
+  - `listing.py` + `listing_render.js` make the listing images; `pins_v2.py` makes the pins. Gold text is solid colour (gradient text leaves lines in the PDF); the gold gradient is only on SVG ornaments.
   - Output in `final/` (PDFs, `listing_texts.md`) and `listing/`. Live on Etsy as 4633280042 (see Status).
 - `wedding/`: Wedding Budget Planner, an .xlsx file for Excel and Google Sheets.
   - `build.py` makes the workbook; `DEMO=1 python3 build.py` makes a version full of sample data, used only for the screenshots.
