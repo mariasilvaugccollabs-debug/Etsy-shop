@@ -75,9 +75,8 @@ Properties for taxonomy 6844:
     - 6: "Fourteen cute Valentine digital papers: critter faces, crayon hearts, gingham, sweet treats and rainbows"
     - 7: "Ideas: classroom Valentine cards and stickers made with cute critter clip art"
     - 8: "File details: 99 PNG and JPG files, 300 DPI, 5 ZIP files, commercial use"
-- **Not finished: New Year's Eve Party Kit 2027 (4633272610, €6.90, taxonomy 1350 Party Games, is_supply false) is a draft.** Do this one before Cute Critters: it only sells until 31 December.
-  - Done: draft, texts and properties (Primary color Black 1, Secondary color Gold 1214, Holiday New Year's 44).
-  - The user uploads the 8 images (`nye/listing/0*.jpg`) and the 2 PDFs (`nye/final/`) by hand in Etsy and publishes it (decided 2026-12-05). Check with `etsy_get_listings_by_shop` that it is active.
+- New Year's Eve Party Kit 2027 is **live: 4633280042** (€6.90, taxonomy 1350 Party Games, is_supply false). The user published it by hand on 2026-12-05. The old draft 4633272610 is a duplicate that the user deletes in Etsy.
+  - Alt texts for images 1–8 are in `nye/final/listing_texts.md`.
   - Pins: 8 in `nye/listing/pin_*.jpg`. pin_04–08 are the conversion style (search-phrase headline, product big and legible, gold CTA strip); use this style for future pins.
   - Alt texts for images 1–8:
     - 1: "Printable New Year's Eve party kit 2027 in black and gold Art Deco style with a HAPPY NEW YEAR banner"
@@ -99,7 +98,7 @@ Properties for taxonomy 6844:
 - `nye/`: New Year's Eve Party Kit 2027, a 27-page printable PDF in the Neo Deco style (emerald-black, gold, ivory; Bodoni Moda + Josefin Sans; no watercolor, no script fonts).
   - `build.py` makes the HTML pages, `render.js` makes the PDFs (US Letter and A4) and previews, `check.js` flags anything that runs off a page.
   - `listing.py` + `listing_render.js` make the listing images and pins. Gold text is solid colour (gradient text leaves lines in the PDF); the gold gradient is only on SVG ornaments.
-  - Output in `final/` (PDFs, `listing_texts.md`) and `listing/`. Etsy draft 4633272610 (see Status).
+  - Output in `final/` (PDFs, `listing_texts.md`) and `listing/`. Live on Etsy as 4633280042 (see Status).
 - `wedding/`: Wedding Budget Planner, an .xlsx file for Excel and Google Sheets.
   - `build.py` makes the workbook; `DEMO=1 python3 build.py` makes a version full of sample data, used only for the screenshots.
   - Recalculate with the xlsx skill's `recalc.py`.
