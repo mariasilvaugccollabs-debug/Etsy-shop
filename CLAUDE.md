@@ -83,6 +83,10 @@ Properties for taxonomy 6844:
   - `build.py` makes the HTML pages and `render.js` turns them into PDFs (US Letter and A4) plus page previews.
   - `listing.py` + `listing_render.js` make the listing images and pins.
   - Output in `final/`. Not on Etsy yet.
+- `nye/`: New Year's Eve Party Kit 2027, a 27-page printable PDF in the Neo Deco style (emerald-black, gold, ivory; Bodoni Moda + Josefin Sans; no watercolor, no script fonts).
+  - `build.py` makes the HTML pages, `render.js` makes the PDFs (US Letter and A4) and previews, `check.js` flags anything that runs off a page.
+  - `listing.py` + `listing_render.js` make the listing images and pins. Gold text is solid colour (gradient text leaves lines in the PDF); the gold gradient is only on SVG ornaments.
+  - Output in `final/` (PDFs, `listing_texts.md`) and `listing/`. Not on Etsy yet.
 - `wedding/`: Wedding Budget Planner, an .xlsx file for Excel and Google Sheets.
   - `build.py` makes the workbook; `DEMO=1 python3 build.py` makes a version full of sample data, used only for the screenshots.
   - Recalculate with the xlsx skill's `recalc.py`.
