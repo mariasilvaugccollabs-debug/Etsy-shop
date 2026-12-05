@@ -75,6 +75,18 @@ Properties for taxonomy 6844:
     - 6: "Fourteen cute Valentine digital papers: critter faces, crayon hearts, gingham, sweet treats and rainbows"
     - 7: "Ideas: classroom Valentine cards and stickers made with cute critter clip art"
     - 8: "File details: 99 PNG and JPG files, 300 DPI, 5 ZIP files, commercial use"
+- **Not finished: New Year's Eve Party Kit 2027 (4633272610, €6.90, taxonomy 1350 Party Games, is_supply false) is a draft.** Do this one before Cute Critters: it only sells until 31 December.
+  - Done: draft, texts and properties (Primary color Black 1, Secondary color Gold 1214, Holiday New Year's 44).
+  - Still to upload: the 8 images in `nye/listing/0*.jpg` (ranks 1–8) and the 2 PDFs in `nye/final/` (ranks 1–2). The upload limit was used up on 2026-12-05.
+  - Alt texts for images 1–8:
+    - 1: "Printable New Year's Eve party kit 2027 in black and gold Art Deco style with a HAPPY NEW YEAR banner"
+    - 2: "All 27 printable pages of the New Year's Eve party kit"
+    - 3: "New Year's Eve party games: bingo cards, traditions trivia and Toast or Tell cards"
+    - 4: "Welcome to our New Year's Eve 2027 sign, fill-in invitations and Cheers to 2027 bar sign"
+    - 5: "New Year's Eve decorations: cupcake toppers, photo booth props, food tent cards and banner"
+    - 6: "2026 year in review, 2027 predictions and resolution cards"
+    - 7: "Countdown to midnight bag tags, Toast or Tell cards and photo booth props"
+    - 8: "What's included: 27 pages, US Letter and A4 PDF files, instant download"
 - Pins (Pinterest) for retro and cute: texts in `final_<p>/listing_texts.md`, images in `final_<p>/listing/pin_*.jpg`.
 - Next: a Christmas clip art pack (new conversation).
 
@@ -86,7 +98,7 @@ Properties for taxonomy 6844:
 - `nye/`: New Year's Eve Party Kit 2027, a 27-page printable PDF in the Neo Deco style (emerald-black, gold, ivory; Bodoni Moda + Josefin Sans; no watercolor, no script fonts).
   - `build.py` makes the HTML pages, `render.js` makes the PDFs (US Letter and A4) and previews, `check.js` flags anything that runs off a page.
   - `listing.py` + `listing_render.js` make the listing images and pins. Gold text is solid colour (gradient text leaves lines in the PDF); the gold gradient is only on SVG ornaments.
-  - Output in `final/` (PDFs, `listing_texts.md`) and `listing/`. Not on Etsy yet.
+  - Output in `final/` (PDFs, `listing_texts.md`) and `listing/`. Etsy draft 4633272610 (see Status).
 - `wedding/`: Wedding Budget Planner, an .xlsx file for Excel and Google Sheets.
   - `build.py` makes the workbook; `DEMO=1 python3 build.py` makes a version full of sample data, used only for the screenshots.
   - Recalculate with the xlsx skill's `recalc.py`.
