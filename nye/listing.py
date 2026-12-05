@@ -124,6 +124,58 @@ PINS = {
                   + plate(80, 80, 840, 330, "New Year's Eve idea", "Countdown to Midnight", "bag tags for every hour + Toast or Tell cards", 76), PW, PH),
 }
 
+
+# ---------------------------------------------------------------- conversion pins: search-phrase headline, product big and legible, CTA strip
+PAGE_AR = 11 / 8.5
+
+
+def crop(n, x, y, w, h, fx, fy, pw, deg=0, z=2):
+    """show part of page n: pw = rendered page width in px, (fx, fy) = top-left of the crop as a fraction of the page"""
+    return (f'<div class="sheet" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;z-index:{z};transform:rotate({deg}deg);'
+            f'background:url({pp(n)}) {-fx * pw:.0f}px {-fy * pw * PAGE_AR:.0f}px/{pw}px auto no-repeat"></div>')
+
+
+def headline(y, kick, title, ts=96, sub="", h=None):
+    return (f'<div class="abs" style="left:50px;right:50px;top:{y}px;text-align:center;z-index:8">'
+            f'<div class="kick" style="font-size:22px">{kick}</div>'
+            f'<div class="bod gold" style="font-size:{ts}px;line-height:1.02;margin:10px 0 8px">{title}</div>'
+            + (f'<div class="bod" style="font-style:italic;font-size:34px;color:{SOFT}">{sub}</div>' if sub else "") + '</div>')
+
+
+def cta(y=1372, text="Instant download · Print at home"):
+    return (f'<div class="abs" style="left:0;right:0;top:{y}px;height:128px;background:{GRAD};display:flex;align-items:center;justify-content:center;'
+            f'gap:22px;z-index:9;color:{INK};font-size:30px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">{text}<span style="font-size:40px">&rarr;</span></div>')
+
+
+def step(x, y, n, title, txt):
+    return (f'<div class="abs" style="left:{x}px;top:{y}px;width:280px;text-align:center;z-index:8">'
+            f'<div class="badge" style="position:relative;margin:0 auto;width:84px;height:84px"><span class="bod" style="font-size:44px;font-weight:700">{n}</span></div>'
+            f'<div class="bod gold" style="font-size:36px;margin-top:12px">{title}</div><div style="font-size:23px;line-height:1.3;margin-top:4px">{txt}</div></div>')
+
+
+CHECK = ["Bingo &amp; trivia games", "Invitations &amp; signs", "Banner &amp; cupcake toppers", "Countdown bag tags", "Photo booth props", "Resolution cards"]
+PINS2 = {
+    "pin_04": doc(headline(60, "New Year's Eve at home", f"27 Printables for Your NYE Party", 84)
+                  + f'<div class="plate abs" style="left:70px;top:390px;width:400px;height:560px;padding:40px 34px;z-index:6">'
+                  + "".join(f'<div style="font-size:27px;padding:12px 0;border-bottom:1px solid rgba(201,166,92,.35)"><span class="gold">&#10003;</span>&nbsp; {t}</div>' for t in CHECK) + '</div>'
+                  + sheet(2, 520, 380, 410, 4, 3) + sheet(5, 500, 860, 430, -3, 2) + sheet(20, 120, 990, 360, -6, 1) + cta(), PW, PH),
+    "pin_05": doc(headline(55, "Print tonight, play at midnight", "New Year's Eve Games", 92, "for adults, families &amp; kids")
+                  + crop(5, 80, 400, 840, 520, .07, .045, 1000, -2, 3) + crop(10, 140, 860, 780, 470, .06, .2, 1000, 2, 2)
+                  + badge(780, 330, 180, "8", "BINGO CARDS") + cta(), PW, PH),
+    "pin_06": doc(headline(50, "Easy New Year's Eve idea", "Countdown to Midnight Bags", 80)
+                  + crop(17, 105, 300, 790, 711, .088, .088, 960, 0, 3)
+                  + step(40, 1060, 1, "Print", "the 6 hourly tags") + step(360, 1060, 2, "Fill", "a bag for every hour") + step(680, 1060, 3, "Open", "one bag each hour until midnight")
+                  + cta(), PW, PH),
+    "pin_07": doc(headline(330, "Printable party decor", "Ring in 2027 in Art Deco Style", 82)
+                  + banner(30, 40, 940, HNY, 56, 30) + confetti(PW, 300, 18, 9)
+                  + crop(20, 106, 590, 788, 500, .106, .118, 1000, -2, 2) + crop(18, 171, 1000, 658, 385, .088, .1, 800, 2, 3) + cta(), PW, PH),
+    "pin_08": doc(headline(60, "Welcome guests in style", f"New Year's Eve 2027 Welcome Sign", 74)
+                  + sheet(2, 190, 330, 620, 0, 3) + badge(760, 300, 190, "27", "PAGES")
+                  + f'<div class="abs" style="left:0;right:0;top:1150px;text-align:center;z-index:8;font-size:28px;letter-spacing:.22em;color:#D9BE7C">'
+                    f'+ GAMES · INVITATIONS · BANNER · TOPPERS</div>' + cta(), PW, PH),
+}
+PINS.update(PINS2)
+
 if __name__ == "__main__":
     B.W, B.H = 8.5, 11
     os.makedirs("listing_html", exist_ok=True)

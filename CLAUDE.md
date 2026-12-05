@@ -77,7 +77,8 @@ Properties for taxonomy 6844:
     - 8: "File details: 99 PNG and JPG files, 300 DPI, 5 ZIP files, commercial use"
 - **Not finished: New Year's Eve Party Kit 2027 (4633272610, €6.90, taxonomy 1350 Party Games, is_supply false) is a draft.** Do this one before Cute Critters: it only sells until 31 December.
   - Done: draft, texts and properties (Primary color Black 1, Secondary color Gold 1214, Holiday New Year's 44).
-  - Still to upload: the 8 images in `nye/listing/0*.jpg` (ranks 1–8) and the 2 PDFs in `nye/final/` (ranks 1–2). The upload limit was used up on 2026-12-05.
+  - The user uploads the 8 images (`nye/listing/0*.jpg`) and the 2 PDFs (`nye/final/`) by hand in Etsy and publishes it (decided 2026-12-05). Check with `etsy_get_listings_by_shop` that it is active.
+  - Pins: 8 in `nye/listing/pin_*.jpg`. pin_04–08 are the conversion style (search-phrase headline, product big and legible, gold CTA strip); use this style for future pins.
   - Alt texts for images 1–8:
     - 1: "Printable New Year's Eve party kit 2027 in black and gold Art Deco style with a HAPPY NEW YEAR banner"
     - 2: "All 27 printable pages of the New Year's Eve party kit"
