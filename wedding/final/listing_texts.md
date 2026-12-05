@@ -32,6 +32,7 @@ Plan your wedding budget without the stress: one pretty spreadsheet for your bud
 Newly engaged couples, brides and grooms to be, wedding planners, and as an engagement gift.
 
 ♡ PLEASE NOTE
+• Made with AI assistance and human-tested.
 • This is a digital download (.xlsx file). No physical item will be shipped.
 • You need Microsoft Excel or a free Google account. A computer is recommended for the first setup.
 • This spreadsheet is an organising tool, not financial advice.

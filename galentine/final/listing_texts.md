@@ -37,6 +37,7 @@ Plan the sweetest girls' night in minutes: 10 printable Galentine's party games,
 Galentine's Day parties, girls' night in, bachelorette weekends, birthday brunches, bridal showers and book clubs.
 
 ♡ PLEASE NOTE
+• Made with AI assistance and human-tested.
 • This is a digital download. No physical item will be shipped.
 • For personal use only. Please don't share or resell the files.
 • Colours can look slightly different on different screens and printers.

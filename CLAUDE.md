@@ -4,8 +4,8 @@ Etsy shop of digital products (clip art, editable cards), promoted on Pinterest.
 Talk to the user in European Portuguese. Listings and pins are in English.
 
 ## Rules (always)
-- Texts never say the user designed the products, and never mention AI.
-  Leave `who_made` as `i_did` and add no AI note: the user decided this.
+- Texts never say the user designed the products.
+- Every description includes the line "Made with AI assistance and human-tested." in the PLEASE NOTE section. The user decided this on 2026-12-05, after Etsy's AI policy update of 22 October 2026. `who_made` stays `i_did`.
 - Get the user's OK before every AnythingMCP write call (create, upload, publish), unless they already approved the whole plan in this conversation.
 - Never ask for passwords, API keys or tokens in chat.
 - Do not copy other sellers' designs: research trends, then draw our own.
