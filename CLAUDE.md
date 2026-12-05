@@ -77,3 +77,14 @@ Properties for taxonomy 6844:
     - 8: "File details: 99 PNG and JPG files, 300 DPI, 5 ZIP files, commercial use"
 - Pins (Pinterest) for retro and cute: texts in `final_<p>/listing_texts.md`, images in `final_<p>/listing/pin_*.jpg`.
 - Next: a Christmas clip art pack (new conversation).
+
+## Other products (not clip art)
+- `galentine/`: Galentine's Party Games, a 25-page printable PDF in the watercolor style.
+  - `build.py` makes the HTML pages and `render.js` turns them into PDFs (US Letter and A4) plus page previews.
+  - `listing.py` + `listing_render.js` make the listing images and pins.
+  - Output in `final/`. Not on Etsy yet.
+- `wedding/`: Wedding Budget Planner, an .xlsx file for Excel and Google Sheets.
+  - `build.py` makes the workbook; `DEMO=1 python3 build.py` makes a version full of sample data, used only for the screenshots.
+  - Recalculate with the xlsx skill's `recalc.py`.
+  - Screenshots come from a LibreOffice PDF export, in `prev/shot_*.png`.
+  - Output in `final/`. Not on Etsy yet.
